@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hi Fiona 🌸</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose: #f4a7b9;
+      --blush: #fce4ec;
+      --petal: #f8bbd0;
+      --gold: #d4a373;
+      --cream: #fff8f3;
+      --deep: #7b3f5e;
+      --soft: #e8a0b4;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a0a12 0%, #2d0f24 40%, #1a0a12 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Cormorant Garamond', serif;
+      position: relative;
+    }
+
+    .petal {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.2rem;
+      opacity: 0;
+      animation: floatPetal linear infinite;
+      z-index: 0;
+    }
+    @keyframes floatPetal {
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      pointer-events: none;
+      animation: breathe 6s ease-in-out infinite alternate;
+    }
+    .orb1 { width: 400px; height: 400px; background: #c06080; top: -100px; left: -100px; }
+    .orb2 { width: 350px; height: 350px; background: #8b3060; bottom: -80px; right: -80px; animation-delay: 3s; }
+    .orb3 { width: 250px; height: 250px; background: #d4a373; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 1.5s; }
+    @keyframes breathe {
+      from { transform: scale(1); opacity: 0.2; }
+      to   { transform: scale(1.3); opacity: 0.35; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 60px 70px;
+      background: rgba(255, 240, 248, 0.06);
+      border: 1px solid rgba(244, 167, 185, 0.3);
+      backdrop-filter: blur(20px);
+      border-radius: 4px;
+      max-width: 520px;
+      width: 90vw;
+      animation: fadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--rose), var(--gold), var(--rose), transparent);
+      border-radius: 2px;
+    }
+    .card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--rose), var(--gold), var(--rose), transparent);
+      border-radius: 2px;
+    }
+
+    .flourish {
+      font-size: 2rem;
+      letter-spacing: 12px;
+      color: var(--rose);
+      opacity: 0.6;
+      margin-bottom: 20px;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 8vw, 4.2rem);
+      font-weight: 700;
+      color: var(--cream);
+      text-shadow: 0 0 40px rgba(244,167,185,0.6), 0 0 80px rgba(244,167,185,0.3);
+      line-height: 1.1;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.35rem;
+      color: var(--petal);
+      opacity: 0.85;
+      margin-bottom: 50px;
+      letter-spacing: 1px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 52px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: linear-gradient(135deg, rgba(180,80,120,0.4), rgba(212,163,115,0.3));
+      border: 1px solid rgba(244,167,185,0.5);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      border-radius: 2px;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(244,167,185,0.2), rgba(212,163,115,0.2));
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+    }
+    .btn:hover::before { transform: translateX(0); }
+    .btn:hover {
+      border-color: rgba(244,167,185,0.9);
+      box-shadow: 0 0 30px rgba(244,167,185,0.3), 0 0 60px rgba(244,167,185,0.15);
+      transform: translateY(-2px);
+      letter-spacing: 6px;
+    }
+    .btn:active { transform: translateY(0); }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 0.8; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="stars" id="stars"></div>
+
+  <div class="card">
+    <div class="flourish">✦ ✦ ✦</div>
+    <h1>Hi, Love</h1>
+    <h2>I made something special for you…</h2>
+    <button class="btn" onclick="window.location.href='question.html'">Open ✦</button>
+  </div>
+
+  <script>
+    const emojis = ['🌸','🌺','✿','❀','🌷','💮'];
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.fontSize = (0.8 + Math.random() * 1.4) + 'rem';
+      p.style.animationDuration = (8 + Math.random() * 14) + 's';
+      p.style.animationDelay = (Math.random() * 15) + 's';
+      document.body.appendChild(p);
+    }
+
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.animationDuration = (2 + Math.random() * 4) + 's';
+      s.style.animationDelay = (Math.random() * 5) + 's';
+      starsEl.appendChild(s);
+    }
+  </script>
+</body>
+</html>

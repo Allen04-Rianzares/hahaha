@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Do You? 🌸</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose: #f4a7b9;
+      --blush: #fce4ec;
+      --petal: #f8bbd0;
+      --gold: #d4a373;
+      --cream: #fff8f3;
+      --deep: #7b3f5e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a0a12 0%, #2d0f24 40%, #1a0a12 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Cormorant Garamond', serif;
+      position: relative;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      pointer-events: none;
+      animation: breathe 6s ease-in-out infinite alternate;
+    }
+    .orb1 { width: 400px; height: 400px; background: #c06080; top: -100px; left: -100px; }
+    .orb2 { width: 350px; height: 350px; background: #8b3060; bottom: -80px; right: -80px; animation-delay: 3s; }
+    @keyframes breathe {
+      from { transform: scale(1); opacity: 0.2; }
+      to   { transform: scale(1.3); opacity: 0.35; }
+    }
+
+    .petal {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0;
+      animation: floatPetal linear infinite;
+      z-index: 0;
+    }
+    @keyframes floatPetal {
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 0.8; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 70px 70px 60px;
+      background: rgba(255,240,248,0.06);
+      border: 1px solid rgba(244,167,185,0.3);
+      backdrop-filter: blur(20px);
+      border-radius: 4px;
+      max-width: 540px;
+      width: 90vw;
+      animation: fadeInUp 1.2s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--rose), var(--gold), var(--rose), transparent);
+    }
+    .card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--rose), var(--gold), var(--rose), transparent);
+    }
+
+    .heart-icon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 20px;
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.25); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.15); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(2.2rem, 7vw, 3.4rem);
+      font-weight: 400;
+      color: var(--cream);
+      text-shadow: 0 0 40px rgba(244,167,185,0.6);
+      margin-bottom: 50px;
+      line-height: 1.2;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 44px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--cream);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      border-radius: 2px;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, rgba(180,60,110,0.5), rgba(212,163,115,0.35));
+      border: 1px solid rgba(244,167,185,0.6);
+      animation: yespulse 2s ease-in-out infinite;
+    }
+    @keyframes yespulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(244,167,185,0.3); }
+      50% { box-shadow: 0 0 45px rgba(244,167,185,0.65), 0 0 80px rgba(244,167,185,0.2); }
+    }
+    #yesBtn:hover {
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 0 60px rgba(244,167,185,0.7);
+      letter-spacing: 6px;
+    }
+
+    #noBtn {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.4);
+      transition: all 0.15s ease;
+    }
+    #noBtn:hover { color: rgba(255,255,255,0.4); }
+
+    .hint {
+      margin-top: 30px;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: rgba(244,167,185,0.4);
+      letter-spacing: 2px;
+      opacity: 0;
+      animation: hintFade 1s ease forwards 2s;
+    }
+    @keyframes hintFade { to { opacity: 1; } }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="stars" id="stars"></div>
+
+  <div class="card">
+    <span class="heart-icon">💗</span>
+    <h1>Do you love me?</h1>
+    <div class="buttons">
+      <button class="btn" id="yesBtn" onclick="window.location.href='loveletter.html'">Yes ✦</button>
+      <button class="btn" id="noBtn" onmouseover="runAway()" ontouchstart="runAway()">No</button>
+    </div>
+    <p class="hint">✦ choose carefully ✦</p>
+  </div>
+
+  <script>
+    const emojis = ['🌸','🌺','✿','❀','🌷','💮'];
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+      p.style.animationDuration = (8 + Math.random() * 12) + 's';
+      p.style.animationDelay = (Math.random() * 12) + 's';
+      document.body.appendChild(p);
+    }
+
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.animationDuration = (2 + Math.random() * 4) + 's';
+      s.style.animationDelay = (Math.random() * 5) + 's';
+      starsEl.appendChild(s);
+    }
+
+    function runAway() {
+      const btn = document.getElementById('noBtn');
+      const card = document.querySelector('.card');
+      const cardRect = card.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      const maxX = cardRect.width / 2 - btnRect.width / 2 - 10;
+      const maxY = 60;
+      const x = (Math.random() - 0.5) * maxX * 2;
+      const y = (Math.random() - 0.5) * maxY * 2;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>For Fiona 💌</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --rose: #f4a7b9;
+        --petal: #f8bbd0;
+        --gold: #d4a373;
+        --cream: #fff8f3;
+        --soft: #fce4ec;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(
+          135deg,
+          #1a0a12 0%,
+          #2d0f24 40%,
+          #1a0a12 100%
+        );
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 60px 20px;
+        font-family: "Cormorant Garamond", serif;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(90px);
+        pointer-events: none;
+        animation: breathe 7s ease-in-out infinite alternate;
+      }
+      .orb1 {
+        width: 450px;
+        height: 450px;
+        background: #b04070;
+        opacity: 0.2;
+        top: -150px;
+        left: -150px;
+      }
+      .orb2 {
+        width: 350px;
+        height: 350px;
+        background: #7a2050;
+        opacity: 0.2;
+        bottom: -100px;
+        right: -100px;
+        animation-delay: 3.5s;
+      }
+      .orb3 {
+        width: 300px;
+        height: 300px;
+        background: #d4a373;
+        opacity: 0.1;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        animation-delay: 1.5s;
+      }
+      @keyframes breathe {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.3);
+        }
+      }
+
+      .petal {
+        position: fixed;
+        pointer-events: none;
+        opacity: 0;
+        animation: floatPetal linear infinite;
+        z-index: 0;
+      }
+      @keyframes floatPetal {
+        0% {
+          transform: translateY(110vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.5;
+        }
+        90% {
+          opacity: 0.3;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      .stars {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0;
+        animation: twinkle ease-in-out infinite;
+      }
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.8;
+        }
+      }
+
+      .letter-wrap {
+        position: relative;
+        z-index: 10;
+        max-width: 660px;
+        width: 100%;
+        animation: fadeInUp 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .seal-area {
+        text-align: center;
+        margin-bottom: -10px;
+        position: relative;
+        z-index: 2;
+      }
+      .seal {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        background: radial-gradient(circle at 35% 35%, #e8688a, #9b2246);
+        border-radius: 50%;
+        border: 3px solid rgba(212, 163, 115, 0.6);
+        box-shadow:
+          0 0 25px rgba(244, 167, 185, 0.5),
+          0 4px 20px rgba(0, 0, 0, 0.4);
+        font-size: 1.8rem;
+        animation: sealFloat 3s ease-in-out infinite;
+      }
+      @keyframes sealFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      .letter {
+        background: rgba(255, 240, 248, 0.07);
+        border: 1px solid rgba(244, 167, 185, 0.25);
+        backdrop-filter: blur(24px);
+        border-radius: 4px;
+        padding: 60px 64px 64px;
+        position: relative;
+      }
+
+      .corner {
+        position: absolute;
+        font-size: 1.1rem;
+        color: rgba(212, 163, 115, 0.5);
+        line-height: 1;
+      }
+      .corner.tl {
+        top: 18px;
+        left: 22px;
+      }
+      .corner.tr {
+        top: 18px;
+        right: 22px;
+        transform: scaleX(-1);
+      }
+      .corner.bl {
+        bottom: 18px;
+        left: 22px;
+        transform: scaleY(-1);
+      }
+      .corner.br {
+        bottom: 18px;
+        right: 22px;
+        transform: scale(-1, -1);
+      }
+
+      .rule {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 36px;
+      }
+      .rule span {
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(212, 163, 115, 0.5)
+        );
+      }
+      .rule span:last-child {
+        background: linear-gradient(
+          90deg,
+          rgba(212, 163, 115, 0.5),
+          transparent
+        );
+      }
+      .rule-icon {
+        color: var(--rose);
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+
+      h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.4rem, 6vw, 3.6rem);
+        font-weight: 700;
+        color: var(--cream);
+        text-shadow: 0 0 40px rgba(244, 167, 185, 0.5);
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+
+      .subtitle {
+        font-style: italic;
+        font-size: 1.1rem;
+        color: var(--rose);
+        opacity: 0.7;
+        text-align: center;
+        letter-spacing: 2px;
+        margin-bottom: 44px;
+      }
+
+      .body-text {
+        font-size: 1.2rem;
+        line-height: 2;
+        color: rgba(255, 248, 243, 0.9);
+        font-weight: 300;
+      }
+
+      .body-text .salutation {
+        font-style: italic;
+        font-size: 1.35rem;
+        color: var(--rose);
+        display: block;
+        margin-bottom: 24px;
+        font-weight: 400;
+      }
+
+      .body-text p {
+        margin-bottom: 20px;
+      }
+
+      .body-text .drop-cap {
+        float: left;
+        font-family: "Playfair Display", serif;
+        font-size: 4.2rem;
+        line-height: 0.75;
+        margin: 8px 10px 0 0;
+        color: var(--rose);
+        text-shadow: 0 0 20px rgba(244, 167, 185, 0.4);
+      }
+
+      .divider {
+        text-align: center;
+        color: rgba(244, 167, 185, 0.4);
+        letter-spacing: 12px;
+        font-size: 0.9rem;
+        margin: 32px 0;
+      }
+
+      .signature-block {
+        margin-top: 40px;
+        text-align: right;
+      }
+      .closing {
+        font-style: italic;
+        font-size: 1.15rem;
+        color: rgba(255, 248, 243, 0.7);
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .sig {
+        font-family: "Playfair Display", serif;
+        font-size: 2.2rem;
+        font-style: italic;
+        color: var(--rose);
+        text-shadow: 0 0 20px rgba(244, 167, 185, 0.5);
+      }
+
+      .hearts-row {
+        text-align: center;
+        margin-top: 36px;
+        font-size: 1.3rem;
+        letter-spacing: 8px;
+        animation: shimmer 3s ease-in-out infinite;
+      }
+      @keyframes shimmer {
+        0%,
+        100% {
+          opacity: 0.5;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="stars" id="stars"></div>
+
+    <div class="letter-wrap">
+      <div class="seal-area">
+        <div class="seal">💌</div>
+      </div>
+
+      <div class="letter">
+        <div class="corner tl">❧</div>
+        <div class="corner tr">❧</div>
+        <div class="corner bl">❧</div>
+        <div class="corner br">❧</div>
+
+        <div class="rule">
+          <span></span>
+          <span class="rule-icon">✦ 🌸 ✦</span>
+          <span></span>
+        </div>
+
+        <h1>For Fiona</h1>
+        <p class="subtitle">a love letter, written just for you</p>
+
+        <div class="body-text">
+          <span class="salutation">Hi Darling,</span>
+
+          <p>
+            <span class="drop-cap">I</span>hope this message reaches you with
+            warmth and comfort. I know you have not been feeling your best
+            lately, and I want you to know that my thoughts are with you. Please
+            take the time you need to rest and recover, because your well‑being
+            means more to me than anything else. You are the light that
+            brightens my days, and I cannot wait to see you smiling and feeling
+            strong again. To celebrate you and to bring a little joy into your
+            week, I would love to invite you to a special evening together.
+          </p>
+
+          <div class="divider">✦ ✦ ✦</div>
+
+          <p>
+            You bring happiness into my life in ways I never expected — quietly,
+            gently, like sunlight slipping through curtains in the morning.
+            Every moment spent thinking of you makes my heart feel full in the
+            softest, most wonderful way.
+          </p>
+
+          <div class="divider">✦ ✦ ✦</div>
+
+          <p>
+            <strong>When:</strong> Saturday, June 6, 2026, at 4:00 PM <br />
+            <strong>Where:</strong> SM City Santo Tomas <br />
+            <strong>What to Wear:</strong> Formal attire <br />
+            <strong>What We’ll Do:</strong> Enjoy a cinema screening starring
+            DonBelle, sharing laughter, romance, and the magic of film side by
+            side
+          </p>
+
+          
+          <div class="divider">✦ ✦ ✦</div>
+
+          <p>
+            This evening is not just about watching a movie it is about creating
+            a memory with you, one that will stay with us long after the credits
+            roll. I want to hold your hand, see your smile, and remind you that
+            even in the simplest moments, life feels extraordinary when we are
+            together. Please accept this invitation as a small gesture of my
+            love and care. I look forward to seeing you, to spending time with
+            you, and to making this day one of the sweetest chapters in our
+            story.
+          </p>
+
+          <div class="divider">✦ ✦ ✦</div>
+
+          <p>
+            No matter where life takes us, you will always hold the most special
+            place in my heart. Always.
+          </p>
+        </div>
+
+        <div class="signature-block">
+          <p class="closing">With all my love,</p>
+          <div class="sig">forever yours, Allen mwa ❤️</div>
+        </div>
+
+        <div class="hearts-row">🌸 💗 🌸 💗 🌸</div>
+      </div>
+    </div>
+
+    <script>
+      const emojis = ["🌸", "🌺", "✿", "❀", "🌷", "💮"];
+      for (let i = 0; i < 22; i++) {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.fontSize = 0.8 + Math.random() * 1.3 + "rem";
+        p.style.animationDuration = 9 + Math.random() * 14 + "s";
+        p.style.animationDelay = Math.random() * 14 + "s";
+        document.body.appendChild(p);
+      }
+
+      const starsEl = document.getElementById("stars");
+      for (let i = 0; i < 90; i++) {
+        const s = document.createElement("div");
+        s.className = "star";
+        s.style.left = Math.random() * 100 + "%";
+        s.style.top = Math.random() * 100 + "%";
+        s.style.animationDuration = 2 + Math.random() * 4 + "s";
+        s.style.animationDelay = Math.random() * 6 + "s";
+        starsEl.appendChild(s);
+      }
+    </script>
+  </body>
+</html>
